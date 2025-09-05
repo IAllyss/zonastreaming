@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pagar — Depósito/Transferencia</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo" aria-label="Inicio">Tienda<span class="accent">.mx</span></a>
+      <nav class="nav" aria-label="Principal">
+        <a href="index.html#catalogo">Catálogo</a>
+        <a href="index.html#contacto">Contacto</a>
+      </nav>
+      <a class="cart-btn" href="index.html" aria-label="Volver">⟵ Volver</a>
+    </div>
+  </header>
+
+  <main class="container section">
+    <header class="section-head">
+      <h2>Pago por depósito o transferencia</h2>
+    </header>
+
+    <div class="panel">
+      <p class="muted">Deposita o transfiere el total de tu compra a la siguiente cuenta:</p>
+      <ul class="bank">
+        <li><strong>CLABE:</strong> 661180004747666101</li>
+        <li><strong>Banco:</strong> Klar</li>
+        <li><strong>Titular:</strong> Pedro Lagunas</li>
+      </ul>
+
+      <div class="summary">
+        <div><span class="muted">Artículos:</span> <strong id="sumCount">0</strong></div>
+        <div><span class="muted">Total:</span> <strong id="sumTotal">$0.00</strong></div>
+      </div>
+
+      <p class="muted">Una vez hecho el pago, pulsa continuar.</p>
+      <div class="actions">
+        <a href="index.html" class="btn">Volver al carrito</a>
+        <a id="continueBtn" href="success.html" class="btn btn-primary">Continuar</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Zona Streaming.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function readCart(){ try{ return JSON.parse(localStorage.getItem('cart')) || {items:[]}; }catch{ return {items:[]}; } }
+    const cart = readCart();
+    const count = cart.items.reduce((s,i)=>s+i.qty,0);
+    const total = cart.items.reduce((s,i)=>s+i.qty*i.price,0);
+    document.getElementById('sumCount').textContent = count;
+    document.getElementById('sumTotal').textContent = `$${total.toFixed(2)}`;
+  </script>
+</body>
+</html>

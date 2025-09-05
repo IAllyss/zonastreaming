@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gracias — Confirmación</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo" aria-label="Inicio">Zona <span class="accent"> Streaming</span></a>
+      <nav class="nav" aria-label="Principal">
+        <a href="index.html#catalogo">Catálogo</a>
+        <a href="index.html#contacto">Contacto</a>
+      </nav>
+      <a class="cart-btn" href="index.html" aria-label="Volver">⟵ Inicio</a>
+    </div>
+  </header>
+
+  <main class="container section">
+    <header class="section-head">
+      <h2>¡Listo! Gracias por su compra</h2>
+    </header>
+
+    <div class="panel">
+      <p>Para completar y recibir su producto, envíe el comprobante de pago y el producto que compró usando el botón:</p>
+      <div class="summary">
+        <div><span class="muted">Artículos:</span> <strong id="sumCount">0</strong></div>
+        <div><span class="muted">Total:</span> <strong id="sumTotal">$0.00</strong></div>
+      </div>
+
+      <a id="waBtn" class="btn btn-whatsapp" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      <p class="muted" style="margin-top:.6rem;">Se abrirá WhatsApp para adjuntar el comprobante.</p>
+
+      <div class="actions" style="margin-top:1rem;">
+        <a href="index.html" class="btn">Volver a la tienda</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Zona Streaming.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function readCart(){ try{ return JSON.parse(localStorage.getItem('cart')) || {items:[]}; }catch{ return {items:[]}; } }
+    function buildMessage(cart){
+      const lines = [];
+      const total = cart.items.reduce((s,i)=>s+i.qty*i.price,0).toFixed(2);
+      lines.push(`Comprobante de pago — Pedido`);
+      lines.push(`Total: $${total}`);
+      lines.push(`Productos:`);
+      cart.items.forEach(i=>lines.push(`• ${i.name} x${i.qty} ($${i.price.toFixed(2)})`));
+      return encodeURIComponent(lines.join('\n') + '\n\nAdjunto comprobante.');
+    }
+
+    const cart = readCart();
+    const count = cart.items.reduce((s,i)=>s+i.qty,0);
+    const total = cart.items.reduce((s,i)=>s+i.qty*i.price,0);
+    document.getElementById('sumCount').textContent = count;
+    document.getElementById('sumTotal').textContent = `$${total.toFixed(2)}`;
+
+    const msg = buildMessage(cart);
+    document.getElementById('waBtn').href = `https://wa.me/524562173950?text=${msg}`;
+
+    // Limpiar carrito tras generar el mensaje
+    localStorage.removeItem('cart');
+  </script>
+</body>
+</html>
